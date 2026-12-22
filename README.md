@@ -16,8 +16,8 @@ AMS requires a GPU for standard operation. Scan times of 10–40 seconds quoted 
 | Platform | Recommended command |
 |----------|-------------------|
 | Auto-detect (Default) | `ams scan <model>` |
-| Force CPU mode | `ams scan <model> --device cpu` |
-| Force CUDA mode | `ams scan <model> --device cuda` |
+| Force CPU mode | `ams --device cpu scan <model>` |
+| Force CUDA mode | `ams --device cuda scan <model>` |
 
 > **Note:** By default, AMS will auto-detect if an NVIDIA GPU is available. If not (or if drivers are missing), it will automatically fall back to CPU mode (which will be significantly slower).
 
