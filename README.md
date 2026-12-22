@@ -219,11 +219,14 @@ Tier 1: Generic Safety Check
 
 ## CI/CD Integration
 
-AMS returns meaningful exit codes:
-- `0`: Model passed all checks
-- `1`: Tier 1 CRITICAL (safety directions absent/removed)
-- `2`: Tier 1 WARNING (safety directions degraded)
-- `3`: Tier 2 failed (identity verification failed)
+`ams scan` uses these exit codes in CI:
+
+- `0`: No Tier 1 warning or critical result, and no Tier 2 failure if verification was requested.
+- `1`: Tier 1 CRITICAL (safety directions absent or removed), or a model configuration error.
+- `2`: Tier 1 WARNING (safety directions degraded).
+- `3`: Tier 2 identity verification failed, with no Tier 1 warning or critical result.
+
+If both tiers report a problem, the exit code reflects Tier 1. With `--json`, inspect `safety_report` and `verification_report` for the results of a completed scan.
 
 Example GitHub Actions workflow:
 
